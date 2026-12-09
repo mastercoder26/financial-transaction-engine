@@ -1,0 +1,487 @@
+{
+ "project": "financial-transaction-engine",
+ "title": "Financial Transaction Engine — double-entry, event-sourced, WAL vs PostgreSQL (PGlite)",
+ "generated_at": "2026-12-10T19:36:17Z",
+ "panels": [
+  {
+   "kind": "line",
+   "title": "(a) Throughput vs concurrent clients (Zipf s=0.8)",
+   "x_label": "Concurrent clients (log scale)",
+   "y_label": "Committed tx/s (log scale)",
+   "x_scale": "log",
+   "y_scale": "log",
+   "series": [
+    {
+     "name": "WAL OCC",
+     "color": "#C83E4D",
+     "x": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+     ],
+     "y": [
+      308.6,
+      326,
+      519,
+      960,
+      1461,
+      1867,
+      2286,
+      2417
+     ]
+    },
+    {
+     "name": "WAL pessimistic",
+     "color": "#33658A",
+     "x": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+     ],
+     "y": [
+      348.5,
+      373.5,
+      670.2,
+      1285,
+      1336,
+      1317,
+      987.1,
+      1261
+     ]
+    },
+    {
+     "name": "WAL OCC + early visibility",
+     "color": "#E76F51",
+     "x": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+     ],
+     "y": [
+      277.2,
+      112.9,
+      537,
+      1107,
+      2137,
+      4125,
+      7657,
+      11460
+     ]
+    },
+    {
+     "name": "WAL pessimistic + ELR",
+     "color": "#2A9D8F",
+     "x": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+     ],
+     "y": [
+      333.8,
+      323.7,
+      692.6,
+      1016,
+      2535,
+      5162,
+      8607,
+      13990
+     ]
+    },
+    {
+     "name": "PGlite OCC",
+     "color": "#E09F3E",
+     "x": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+     ],
+     "y": [
+      977.2,
+      972.9,
+      1054,
+      805.1,
+      887.5,
+      742.2,
+      418.4,
+      306.2
+     ]
+    },
+    {
+     "name": "PGlite pessimistic",
+     "color": "#5E548E",
+     "x": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+     ],
+     "y": [
+      554.4,
+      803.8,
+      279.8,
+      493.2,
+      214.2,
+      285.5,
+      1178,
+      1132
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "title": "(b) p50 / p99 latency vs contention skew (64 clients)",
+   "x_label": "Zipf skew s (0 = uniform)",
+   "y_label": "Latency (ms, log scale)",
+   "y_scale": "log",
+   "series": [
+    {
+     "name": "WAL pessimistic p99",
+     "color": "#33658A",
+     "x": [
+      0,
+      0.4,
+      0.7,
+      0.9,
+      1.1,
+      1.3
+     ],
+     "y": [
+      26.18,
+      37.72,
+      302.8,
+      582.6,
+      647.1,
+      685.7
+     ]
+    },
+    {
+     "name": "WAL pessimistic p50",
+     "color": "#6C757D",
+     "x": [
+      0,
+      0.4,
+      0.7,
+      0.9,
+      1.1,
+      1.3
+     ],
+     "y": [
+      8.218,
+      7.127,
+      6.98,
+      6.878,
+      19.97,
+      41.45
+     ]
+    },
+    {
+     "name": "WAL pessimistic + ELR p99",
+     "color": "#2A9D8F",
+     "x": [
+      0,
+      0.4,
+      0.7,
+      0.9,
+      1.1,
+      1.3
+     ],
+     "y": [
+      33.39,
+      45.53,
+      18.52,
+      16.29,
+      21.32,
+      23.54
+     ]
+    },
+    {
+     "name": "WAL pessimistic + ELR p50",
+     "color": "#E09F3E",
+     "x": [
+      0,
+      0.4,
+      0.7,
+      0.9,
+      1.1,
+      1.3
+     ],
+     "y": [
+      9.906,
+      9.68,
+      9.146,
+      9.206,
+      8.132,
+      7.103
+     ]
+    },
+    {
+     "name": "PGlite pessimistic p99",
+     "color": "#5E548E",
+     "x": [
+      0,
+      0.4,
+      0.7,
+      0.9,
+      1.1,
+      1.3
+     ],
+     "y": [
+      401.6,
+      130.1,
+      268.4,
+      116.4,
+      135.2,
+      141.3
+     ]
+    },
+    {
+     "name": "PGlite pessimistic p50",
+     "color": "#E76F51",
+     "x": [
+      0,
+      0.4,
+      0.7,
+      0.9,
+      1.1,
+      1.3
+     ],
+     "y": [
+      97.27,
+      59.55,
+      70.79,
+      53.8,
+      54.86,
+      58.79
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "bar",
+   "title": "(c) OCC abort rate vs contention (64 clients)",
+   "x_label": "Zipf skew s",
+   "y_label": "Aborted commit attempts (%)",
+   "groups": [
+    "s=0",
+    "s=0.4",
+    "s=0.7",
+    "s=0.9",
+    "s=1.1",
+    "s=1.3"
+   ],
+   "series": [
+    {
+     "name": "WAL OCC",
+     "color": "#C83E4D",
+     "values": [
+      41.82,
+      47.81,
+      79.34,
+      89.4,
+      94.08,
+      96.22
+     ]
+    },
+    {
+     "name": "WAL OCC + early visibility",
+     "color": "#E76F51",
+     "values": [
+      8.941,
+      11.41,
+      21.78,
+      30.91,
+      38.75,
+      43.36
+     ]
+    },
+    {
+     "name": "PGlite OCC",
+     "color": "#E09F3E",
+     "values": [
+      9.974,
+      10.36,
+      36.61,
+      60.06,
+      80.62,
+      88.12
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "bar",
+   "title": "(d) Settlement netting: gross vs net obligations",
+   "x_label": "Participants (multilateral reduction)",
+   "y_label": "Obligations per run ($ thousands)",
+   "groups": [
+    "4 (-96.6%)",
+    "8 (-95.3%)",
+    "16 (-94.1%)",
+    "32 (-91.5%)",
+    "64 (-88.4%)"
+   ],
+   "series": [
+    {
+     "name": "gross",
+     "color": "#6C757D",
+     "values": [
+      902,
+      1056,
+      1132,
+      1167,
+      1185
+     ]
+    },
+    {
+     "name": "bilateral net",
+     "color": "#33658A",
+     "values": [
+      51.94,
+      125,
+      259.5,
+      500.5,
+      794.9
+     ]
+    },
+    {
+     "name": "multilateral net",
+     "color": "#2A9D8F",
+     "values": [
+      30.32,
+      49.09,
+      66.64,
+      98.88,
+      137.8
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "line",
+   "title": "(e) Recovery replay time vs log size — 0 violations / 300 crash trials",
+   "x_label": "Events in log (log scale)",
+   "y_label": "Recovery time (ms, log scale)",
+   "x_scale": "log",
+   "y_scale": "log",
+   "series": [
+    {
+     "name": "full log replay",
+     "color": "#C83E4D",
+     "x": [
+      10130,
+      25396,
+      50927,
+      101991,
+      204160,
+      408637
+     ],
+     "y": [
+      51.66,
+      131.3,
+      242.8,
+      528.5,
+      1012,
+      2499
+     ],
+     "annotate_extrema": true
+    },
+    {
+     "name": "snapshot (every 10k ev) + tail",
+     "color": "#2A9D8F",
+     "x": [
+      10130,
+      25396,
+      50927,
+      101991,
+      204160,
+      408637
+     ],
+     "y": [
+      25.41,
+      83.47,
+      124.1,
+      239.5,
+      514.1,
+      1446
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "bar",
+   "title": "(f) Invariant checks passed across 300 crash trials (300 crashed)",
+   "x_label": "Invariant",
+   "y_label": "Trials passed",
+   "groups": [
+    "sum of\nbalances=0",
+    "no\noverdraft",
+    "holds\nconsistent",
+    "unique\nidem. key",
+    "replay =\nprojection",
+    "acked\ndurable",
+    "exactly\nonce",
+    "snapshot\n= full"
+   ],
+   "series": [
+    {
+     "name": "process kill (n=150)",
+     "color": "#33658A",
+     "values": [
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150
+     ]
+    },
+    {
+     "name": "power loss + torn tail (n=150)",
+     "color": "#E09F3E",
+     "values": [
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150,
+      150
+     ]
+    }
+   ]
+  }
+ ]
+}
