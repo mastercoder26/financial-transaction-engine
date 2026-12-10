@@ -1,0 +1,30 @@
+{
+  "name": "financial-transaction-engine",
+  "version": "0.1.0",
+  "description": "Double-entry, event-sourced financial transaction engine (TypeScript) with WAL group-commit store, PostgreSQL (PGlite/pg) store, OCC vs pessimistic concurrency, multilateral netting and crash-injection recovery benchmarks.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "tsx bench/run.ts",
+    "bench:quick": "tsx bench/run.ts --quick",
+    "render": "/tmp/projects1-venv/bin/python scripts/render_dashboard.py"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1"
+  },
+  "optionalDependencies": {
+    "ioredis": "6.1.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
